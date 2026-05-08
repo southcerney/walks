@@ -1,0 +1,98 @@
+---
+import type { Walk } from "../data/walks";
+
+interface Props {
+  walk: Walk;
+}
+
+const { walk } = Astro.props;
+const gpxPath = `/gpx/${walk.gpxFile}`;
+---
+
+<article class="walk-card" aria-labelledby={`walk-${walk.slug}`}>
+  <h2 id={`walk-${walk.slug}`}>{walk.name}</h2>
+  <p>{walk.description}</p>
+  <div class="button-row">
+    <a
+      class="action-btn btn-pdf"
+      href={walk.externalPageUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View PDF for ${walk.name}`}
+    >
+      View PDF (new window)
+    </a>
+    <a
+      class="action-btn btn-map"
+      href={walk.externalPageUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View map for ${walk.name}`}
+    >
+      View on Map (new window)
+    </a>
+    <a
+      class="action-btn btn-gpx"
+      href={gpxPath}
+      download={walk.gpxFile}
+      aria-label={`Download GPX for ${walk.name}`}
+    >
+      Download GPX
+    </a>
+  </div>
+</article>
+
+<style>
+  .walk-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 8%);
+  }
+
+  h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .button-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .btn-pdf {
+    background: #0757a8;
+  }
+
+  .btn-map {
+    background: #0f7b34;
+  }
+
+  .btn-gpx {
+    background: #b45309;
+  }
+
+  .action-btn:hover {
+    filter: brightness(0.95);
+  }
+</style>

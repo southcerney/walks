@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+import WalkCard from "../components/WalkCard.astro";
+import { walks } from "../data/walks";
+---
+
+<Layout
+  title="South Cerney Village Walks"
+  description="Accessible local walks with PDF links, map links, and GPX downloads."
+>
+  <header class="intro">
+    <h1>South Cerney Village Walks</h1>
+    <p>
+      Five circular village walks put together by Roger Scott. Each walk includes links to the parish
+      council page for PDF and map details, plus a GPX download for use in walking apps.
+    </p>
+  </header>
+
+  <section class="walk-grid" aria-label="South Cerney walks">
+    {
+      walks.map((walk) => (
+        <WalkCard walk={walk} />
+      ))
+    }
+  </section>
+
+  <footer class="site-footer">
+    <p>
+      Walks prepared by Roger Scott.
+      <a href="https://www.southcerney.org.uk/village-links/village-walks" target="_blank" rel="noopener noreferrer">
+        View the parish council walk information (new window)
+      </a>
+      .
+    </p>
+  </footer>
+</Layout>
+
+<style>
+  .intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .walk-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .site-footer {
+    margin-top: 1.35rem;
+    padding: 0.9rem 0.2rem;
+    color: var(--muted);
+  }
+
+  .site-footer a {
+    color: #0757a8;
+    font-weight: 700;
+    margin-left: 0.35rem;
+  }
+
+  @media (min-width: 62rem) {
+    .walk-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
