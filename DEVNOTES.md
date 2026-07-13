@@ -3,9 +3,9 @@
 ## Project overview
 
 A single-page static website presenting five circular village walks around South Cerney,
-created by Roger Scott. The site provides three actions per walk: a link to the PDF on the
-parish council website, a link to the embedded map on the same page, and a downloadable GPX
-file for import into walking apps (Komoot, Outdooractive, etc.).
+created by Roger Scott. The site provides two actions per walk: a link to the parish council
+page (PDF and map for that walk), and a downloadable GPX file for import into walking apps
+(Komoot, Outdooractive, etc.).
 
 Live at: `walks.cotswoldlakes.org.uk`
 
@@ -46,7 +46,7 @@ walks/
     pages/
       index.astro          Single page: intro, walk cards grid, footer
     components/
-      WalkCard.astro       Card component with PDF, Map, GPX action buttons
+      WalkCard.astro       Card component with PDF & map, and GPX action buttons
     data/
       walks.ts             Walk definitions (names, descriptions, GPX filenames, links)
   public/
@@ -82,9 +82,9 @@ linked page with no obvious way back.
 ### Per-walk anchor links
 
 The Parish Council site (Google Sites) has heading anchors like `#h.inrbh7blpfpc`.
-Each walk's "View PDF" and "View on Map" buttons link directly to that walk's section
-rather than the top of the page. These anchors were extracted from the live HTML and
-are defined in `src/data/walks.ts`.
+Each walk's "View on parish council site" button links directly to that walk's section
+rather than the top of the page (PDF and map are both on that same page). These anchors
+were extracted from the live HTML and are defined in `src/data/walks.ts`.
 
 ### GPX download approach
 

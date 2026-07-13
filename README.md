@@ -27,9 +27,8 @@ account for this to succeed.
 ## Visitor flow
 
 Visits walk page. For each walk, sees:
-- View PDF (new window)
-- View on Map (new window)
 - Download GPX
+- View on parish council site (new window)
 
 Taps Download GPX. Phone offers:
 - Open in Outdooractive

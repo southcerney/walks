@@ -14,30 +14,21 @@ const gpxPath = `/gpx/${walk.gpxFile}`;
   <p>{walk.description}</p>
   <div class="button-row">
     <a
-      class="action-btn btn-pdf"
-      href={walk.externalPageUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`View PDF for ${walk.name}`}
-    >
-      View PDF (new window)
-    </a>
-    <a
-      class="action-btn btn-map"
-      href={walk.externalPageUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`View map for ${walk.name}`}
-    >
-      View on Map (new window)
-    </a>
-    <a
       class="action-btn btn-gpx"
       href={gpxPath}
       download={walk.gpxFile}
       aria-label={`Download GPX for ${walk.name}`}
     >
       Download GPX
+    </a>
+    <a
+      class="action-btn btn-details"
+      href={walk.externalPageUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${walk.name} on the parish council site`}
+    >
+      View on parish council site (new window)
     </a>
   </div>
 </article>
@@ -80,11 +71,7 @@ const gpxPath = `/gpx/${walk.gpxFile}`;
     text-align: center;
   }
 
-  .btn-pdf {
-    background: #0757a8;
-  }
-
-  .btn-map {
+  .btn-details {
     background: #0f7b34;
   }
 
